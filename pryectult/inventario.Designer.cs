@@ -33,12 +33,12 @@
             btneditar = new Button();
             btnBorrar = new Button();
             dataGridView1 = new DataGridView();
-            btncrear = new Button();
-            lbllistadeusuarios = new Label();
             IDIMAGEN = new DataGridViewTextBoxColumn();
             Column1 = new DataGridViewTextBoxColumn();
             clapellido = new DataGridViewTextBoxColumn();
             Preciounitario = new DataGridViewTextBoxColumn();
+            btncrear = new Button();
+            lbllistadeusuarios = new Label();
             panel1.SuspendLayout();
             contenedorsombra.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
@@ -75,6 +75,7 @@
             btneditar.TabIndex = 2;
             btneditar.Text = "Editar";
             btneditar.UseVisualStyleBackColor = true;
+            btneditar.Click += btneditar_Click;
             // 
             // btnBorrar
             // 
@@ -84,9 +85,11 @@
             btnBorrar.TabIndex = 3;
             btnBorrar.Text = "Borrar";
             btnBorrar.UseVisualStyleBackColor = true;
+            btnBorrar.Click += btnBorrar_Click;
             // 
             // dataGridView1
             // 
+            dataGridView1.AllowUserToAddRows = false;
             dataGridView1.AllowUserToDeleteRows = false;
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView1.BackgroundColor = SystemColors.Control;
@@ -97,9 +100,39 @@
             dataGridView1.EnableHeadersVisualStyles = false;
             dataGridView1.Location = new Point(21, 44);
             dataGridView1.Name = "dataGridView1";
+            dataGridView1.ReadOnly = true;
             dataGridView1.ShowCellToolTips = false;
             dataGridView1.Size = new Size(656, 264);
             dataGridView1.TabIndex = 1;
+            // 
+            // IDIMAGEN
+            // 
+            IDIMAGEN.HeaderText = "ID";
+            IDIMAGEN.Name = "IDIMAGEN";
+            IDIMAGEN.ReadOnly = true;
+            IDIMAGEN.Resizable = DataGridViewTriState.True;
+            IDIMAGEN.SortMode = DataGridViewColumnSortMode.NotSortable;
+            IDIMAGEN.ToolTipText = "id";
+            // 
+            // Column1
+            // 
+            Column1.HeaderText = "Producto";
+            Column1.Name = "Column1";
+            Column1.ReadOnly = true;
+            Column1.Resizable = DataGridViewTriState.True;
+            Column1.ToolTipText = "Nombre Completo";
+            // 
+            // clapellido
+            // 
+            clapellido.HeaderText = "cantidad";
+            clapellido.Name = "clapellido";
+            clapellido.ReadOnly = true;
+            // 
+            // Preciounitario
+            // 
+            Preciounitario.HeaderText = "Precio unitario";
+            Preciounitario.Name = "Preciounitario";
+            Preciounitario.ReadOnly = true;
             // 
             // btncrear
             // 
@@ -109,6 +142,7 @@
             btncrear.TabIndex = 1;
             btncrear.Text = "Agregar";
             btncrear.UseVisualStyleBackColor = true;
+            btncrear.Click += btncrear_Click;
             // 
             // lbllistadeusuarios
             // 
@@ -120,39 +154,14 @@
             lbllistadeusuarios.TabIndex = 0;
             lbllistadeusuarios.Text = "Inventario";
             // 
-            // IDIMAGEN
-            // 
-            IDIMAGEN.HeaderText = "ID";
-            IDIMAGEN.Name = "IDIMAGEN";
-            IDIMAGEN.Resizable = DataGridViewTriState.True;
-            IDIMAGEN.SortMode = DataGridViewColumnSortMode.NotSortable;
-            IDIMAGEN.ToolTipText = "id";
-            // 
-            // Column1
-            // 
-            Column1.HeaderText = "Producto";
-            Column1.Name = "Column1";
-            Column1.Resizable = DataGridViewTriState.True;
-            Column1.ToolTipText = "Nombre Completo";
-            // 
-            // clapellido
-            // 
-            clapellido.HeaderText = "cantidad";
-            clapellido.Name = "clapellido";
-            // 
-            // Preciounitario
-            // 
-            Preciounitario.HeaderText = "Precio unitario";
-            Preciounitario.Name = "Preciounitario";
-            // 
-            // Form4
+            // inventario
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(880, 565);
             Controls.Add(panel1);
             FormBorderStyle = FormBorderStyle.None;
-            Name = "Form4";
+            Name = "inventario";
             Text = "Form4";
             panel1.ResumeLayout(false);
             contenedorsombra.ResumeLayout(false);

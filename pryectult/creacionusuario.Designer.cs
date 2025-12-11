@@ -31,12 +31,12 @@
             contenedor = new Panel();
             panel1 = new Panel();
             panel2 = new Panel();
-            textBox2 = new TextBox();
-            textBox1 = new TextBox();
+            button2 = new Button();
+            txtApellido = new TextBox();
+            txtNombre = new TextBox();
             label2 = new Label();
             button1 = new Button();
             lBLnombre = new Label();
-            button2 = new Button();
             contenedor.SuspendLayout();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
@@ -49,24 +49,28 @@
             contenedor.Dock = DockStyle.Fill;
             contenedor.Location = new Point(0, 0);
             contenedor.Name = "contenedor";
-            contenedor.Size = new Size(880, 565);
+            contenedor.Size = new Size(382, 293);
             contenedor.TabIndex = 0;
+            contenedor.Paint += contenedor_Paint;
             // 
             // panel1
             // 
             panel1.BackColor = Color.RosyBrown;
             panel1.Controls.Add(panel2);
-            panel1.Location = new Point(226, 86);
+            panel1.Location = new Point(0, 0);
             panel1.Name = "panel1";
             panel1.Size = new Size(382, 293);
             panel1.TabIndex = 0;
+            panel1.MouseDown += panel1_MouseDown;
+            panel1.MouseMove += panel1_MouseMove;
+            panel1.MouseUp += panel1_MouseUp;
             // 
             // panel2
             // 
             panel2.BackColor = Color.Linen;
             panel2.Controls.Add(button2);
-            panel2.Controls.Add(textBox2);
-            panel2.Controls.Add(textBox1);
+            panel2.Controls.Add(txtApellido);
+            panel2.Controls.Add(txtNombre);
             panel2.Controls.Add(label2);
             panel2.Controls.Add(button1);
             panel2.Controls.Add(lBLnombre);
@@ -76,19 +80,31 @@
             panel2.TabIndex = 1;
             panel2.Paint += panel2_Paint;
             // 
-            // textBox2
+            // button2
             // 
-            textBox2.Location = new Point(125, 97);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(111, 23);
-            textBox2.TabIndex = 6;
+            button2.BackColor = SystemColors.GradientActiveCaption;
+            button2.Location = new Point(252, 212);
+            button2.Name = "button2";
+            button2.Size = new Size(75, 23);
+            button2.TabIndex = 7;
+            button2.Text = "Cancelar";
+            button2.UseVisualStyleBackColor = false;
+            button2.Click += button2_Click;
             // 
-            // textBox1
+            // txtApellido
             // 
-            textBox1.Location = new Point(125, 60);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(111, 23);
-            textBox1.TabIndex = 5;
+            txtApellido.Location = new Point(125, 97);
+            txtApellido.Name = "txtApellido";
+            txtApellido.Size = new Size(111, 23);
+            txtApellido.TabIndex = 6;
+            // 
+            // txtNombre
+            // 
+            txtNombre.Location = new Point(125, 60);
+            txtNombre.Name = "txtNombre";
+            txtNombre.Size = new Size(111, 23);
+            txtNombre.TabIndex = 5;
+            txtNombre.TextChanged += textBox1_TextChanged;
             // 
             // label2
             // 
@@ -109,6 +125,7 @@
             button1.TabIndex = 1;
             button1.Text = "Guardar";
             button1.UseVisualStyleBackColor = false;
+            button1.Click += button1_Click;
             // 
             // lBLnombre
             // 
@@ -120,21 +137,11 @@
             lBLnombre.TabIndex = 0;
             lBLnombre.Text = "Nombre :";
             // 
-            // button2
-            // 
-            button2.BackColor = SystemColors.GradientActiveCaption;
-            button2.Location = new Point(252, 212);
-            button2.Name = "button2";
-            button2.Size = new Size(75, 23);
-            button2.TabIndex = 7;
-            button2.Text = "Cancelar";
-            button2.UseVisualStyleBackColor = false;
-            // 
             // creacionusuario
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(880, 565);
+            ClientSize = new Size(382, 293);
             Controls.Add(contenedor);
             FormBorderStyle = FormBorderStyle.None;
             Name = "creacionusuario";
@@ -154,8 +161,8 @@
         private Label lBLnombre;
         private Label label2;
         private Button button1;
-        private TextBox textBox2;
-        private TextBox textBox1;
+        private TextBox txtApellido;
+        private TextBox txtNombre;
         private Button button2;
     }
 }

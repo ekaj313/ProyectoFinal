@@ -33,11 +33,11 @@
             btneditar = new Button();
             btnBorrar = new Button();
             dataGridView1 = new DataGridView();
-            btncrear = new Button();
-            lbllistadeusuarios = new Label();
             IDIMAGEN = new DataGridViewTextBoxColumn();
             Column1 = new DataGridViewTextBoxColumn();
             clapellido = new DataGridViewTextBoxColumn();
+            btnagregar = new Button();
+            lbllistadeusuarios = new Label();
             panel1.SuspendLayout();
             contenedorsombra.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
@@ -58,7 +58,7 @@
             contenedorsombra.Controls.Add(btneditar);
             contenedorsombra.Controls.Add(btnBorrar);
             contenedorsombra.Controls.Add(dataGridView1);
-            contenedorsombra.Controls.Add(btncrear);
+            contenedorsombra.Controls.Add(btnagregar);
             contenedorsombra.Controls.Add(lbllistadeusuarios);
             contenedorsombra.Location = new Point(113, 60);
             contenedorsombra.Name = "contenedorsombra";
@@ -73,6 +73,7 @@
             btneditar.TabIndex = 2;
             btneditar.Text = "Editar";
             btneditar.UseVisualStyleBackColor = true;
+            btneditar.Click += btneditar_Click;
             // 
             // btnBorrar
             // 
@@ -82,9 +83,11 @@
             btnBorrar.TabIndex = 3;
             btnBorrar.Text = "Borrar";
             btnBorrar.UseVisualStyleBackColor = true;
+            btnBorrar.Click += btnBorrar_Click;
             // 
             // dataGridView1
             // 
+            dataGridView1.AllowUserToAddRows = false;
             dataGridView1.AllowUserToDeleteRows = false;
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView1.BackgroundColor = SystemColors.Control;
@@ -95,18 +98,44 @@
             dataGridView1.EnableHeadersVisualStyles = false;
             dataGridView1.Location = new Point(21, 44);
             dataGridView1.Name = "dataGridView1";
+            dataGridView1.ReadOnly = true;
             dataGridView1.ShowCellToolTips = false;
             dataGridView1.Size = new Size(656, 264);
             dataGridView1.TabIndex = 1;
+            dataGridView1.CellContentClick += dataGridView1_CellContentClick_1;
             // 
-            // btncrear
+            // IDIMAGEN
             // 
-            btncrear.Location = new Point(56, 314);
-            btncrear.Name = "btncrear";
-            btncrear.Size = new Size(75, 23);
-            btncrear.TabIndex = 1;
-            btncrear.Text = "Agregar";
-            btncrear.UseVisualStyleBackColor = true;
+            IDIMAGEN.HeaderText = "ID";
+            IDIMAGEN.Name = "IDIMAGEN";
+            IDIMAGEN.ReadOnly = true;
+            IDIMAGEN.Resizable = DataGridViewTriState.True;
+            IDIMAGEN.SortMode = DataGridViewColumnSortMode.NotSortable;
+            IDIMAGEN.ToolTipText = "id";
+            // 
+            // Column1
+            // 
+            Column1.HeaderText = "Nombre ";
+            Column1.Name = "Column1";
+            Column1.ReadOnly = true;
+            Column1.Resizable = DataGridViewTriState.True;
+            Column1.ToolTipText = "Nombre Completo";
+            // 
+            // clapellido
+            // 
+            clapellido.HeaderText = "apellido";
+            clapellido.Name = "clapellido";
+            clapellido.ReadOnly = true;
+            // 
+            // btnagregar
+            // 
+            btnagregar.Location = new Point(56, 314);
+            btnagregar.Name = "btnagregar";
+            btnagregar.Size = new Size(75, 23);
+            btnagregar.TabIndex = 1;
+            btnagregar.Text = "Agregar";
+            btnagregar.UseVisualStyleBackColor = true;
+            btnagregar.Click += btnagregar_Click;
             // 
             // lbllistadeusuarios
             // 
@@ -118,27 +147,7 @@
             lbllistadeusuarios.TabIndex = 0;
             lbllistadeusuarios.Text = "Lista de Usuarios";
             // 
-            // IDIMAGEN
-            // 
-            IDIMAGEN.HeaderText = "ID";
-            IDIMAGEN.Name = "IDIMAGEN";
-            IDIMAGEN.Resizable = DataGridViewTriState.True;
-            IDIMAGEN.SortMode = DataGridViewColumnSortMode.NotSortable;
-            IDIMAGEN.ToolTipText = "id";
-            // 
-            // Column1
-            // 
-            Column1.HeaderText = "Nombre ";
-            Column1.Name = "Column1";
-            Column1.Resizable = DataGridViewTriState.True;
-            Column1.ToolTipText = "Nombre Completo";
-            // 
-            // clapellido
-            // 
-            clapellido.HeaderText = "apellido";
-            clapellido.Name = "clapellido";
-            // 
-            // Form2
+            // Listadeusuarios
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -146,7 +155,7 @@
             ClientSize = new Size(880, 565);
             Controls.Add(panel1);
             FormBorderStyle = FormBorderStyle.None;
-            Name = "Form2";
+            Name = "Listadeusuarios";
             Text = "Form2";
             panel1.ResumeLayout(false);
             contenedorsombra.ResumeLayout(false);
@@ -162,7 +171,7 @@
         private Button btneditar;
         private Button btnBorrar;
         private DataGridView dataGridView1;
-        private Button btncrear;
+        private Button btnagregar;
         private Label lbllistadeusuarios;
         private DataGridViewTextBoxColumn IDIMAGEN;
         private DataGridViewTextBoxColumn Column1;

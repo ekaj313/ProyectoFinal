@@ -31,14 +31,14 @@
             panel1 = new Panel();
             panel2 = new Panel();
             panel3 = new Panel();
+            btncancelar = new Button();
             label3 = new Label();
             label1 = new Label();
             comboBox1 = new ComboBox();
             textBox2 = new TextBox();
             label2 = new Label();
             button1 = new Button();
-            lBLnombre = new Label();
-            button2 = new Button();
+            lBLselcionarproducto = new Label();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
             panel3.SuspendLayout();
@@ -66,18 +66,28 @@
             // panel3
             // 
             panel3.BackColor = Color.Linen;
-            panel3.Controls.Add(button2);
+            panel3.Controls.Add(btncancelar);
             panel3.Controls.Add(label3);
             panel3.Controls.Add(label1);
             panel3.Controls.Add(comboBox1);
             panel3.Controls.Add(textBox2);
             panel3.Controls.Add(label2);
             panel3.Controls.Add(button1);
-            panel3.Controls.Add(lBLnombre);
+            panel3.Controls.Add(lBLselcionarproducto);
             panel3.Location = new Point(20, 17);
             panel3.Name = "panel3";
             panel3.Size = new Size(391, 256);
             panel3.TabIndex = 1;
+            // 
+            // btncancelar
+            // 
+            btncancelar.BackColor = SystemColors.GradientActiveCaption;
+            btncancelar.Location = new Point(295, 210);
+            btncancelar.Name = "btncancelar";
+            btncancelar.Size = new Size(75, 23);
+            btncancelar.TabIndex = 10;
+            btncancelar.Text = "Cancelar";
+            btncancelar.UseVisualStyleBackColor = false;
             // 
             // label3
             // 
@@ -133,25 +143,15 @@
             button1.Text = "Guardar";
             button1.UseVisualStyleBackColor = false;
             // 
-            // lBLnombre
+            // lBLselcionarproducto
             // 
-            lBLnombre.AutoSize = true;
-            lBLnombre.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lBLnombre.Location = new Point(17, 56);
-            lBLnombre.Name = "lBLnombre";
-            lBLnombre.Size = new Size(132, 17);
-            lBLnombre.TabIndex = 0;
-            lBLnombre.Text = "Seleccionar producto";
-            // 
-            // button2
-            // 
-            button2.BackColor = SystemColors.GradientActiveCaption;
-            button2.Location = new Point(295, 210);
-            button2.Name = "button2";
-            button2.Size = new Size(75, 23);
-            button2.TabIndex = 10;
-            button2.Text = "Cancelar";
-            button2.UseVisualStyleBackColor = false;
+            lBLselcionarproducto.AutoSize = true;
+            lBLselcionarproducto.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lBLselcionarproducto.Location = new Point(17, 56);
+            lBLselcionarproducto.Name = "lBLselcionarproducto";
+            lBLselcionarproducto.Size = new Size(132, 17);
+            lBLselcionarproducto.TabIndex = 0;
+            lBLselcionarproducto.Text = "Seleccionar producto";
             // 
             // edicionmovimiento
             // 
@@ -177,10 +177,10 @@
         private TextBox textBox2;
         private Label label2;
         private Button button1;
-        private Label lBLnombre;
+        private Label lBLselcionarproducto;
         private ComboBox comboBox1;
         private Label label3;
         private Label label1;
-        private Button button2;
+        private Button btncancelar;
     }
 }
